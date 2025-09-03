@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HP Anda Diretas!</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+      font-family: 'Courier New', monospace;
+      color: red;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .container {
+      text-align: center;
+      position: relative;
+      top: 10%;
+      padding: 20px;
+      animation: glitch 1s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px #00ff00; }
+      50% { text-shadow: -2px -2px #ff0000; }
+      100% { text-shadow: 2px 2px #00ffff; }
+    }
+    h1 {
+      font-size: 30px;
+      color: #ff0000;
+    }
+    .warning-text {
+      font-size: 18px;
+      color: white;
+      margin-top: 20px;
+      padding: 0 15px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin-top: 20px;
+      border: none;
+      background: red;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+    .countdown {
+      font-size: 24px;
+      margin-top: 20px;
+      color: #ff0000;
+      font-weight: bold;
+    }
+    .flash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: red;
+      opacity: 0;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+  <h1>⚠️ HP ANDA TELAH DIRETAS ⚠️</h1>
+  <div class="warning-text">
+    Ponsel Anda telah dikunci dan semua data telah dienkripsi oleh <b>guhxzmodz</b>.<br><br>
+    Semua file pribadi seperti foto, video, password, dan akun media sosial telah diambil alih.
+    Jika Anda tidak melakukan tindakan dalam waktu yang ditentukan, semua data Anda akan dipublikasikan ke internet.<br><br>
+    Untuk membuka kunci perangkat Anda, tekan tombol di bawah ini dan ikuti instruksi selanjutnya.<br>
+    <br>
+    <b>Peringatan:</b> Jangan coba matikan perangkat Anda atau keluar dari halaman ini. Jika Anda melakukannya, 
+    sistem akan langsung menghapus semua file secara permanen!
+  </div>
+  <button onclick="startRansom()">UNLOCK SEKARANG</button>
+  <div class="countdown" id="timer">Waktu tersisa: 60 detik</div>
+</div>
+
+<div class="flash" id="flash"></div>
+
+<audio id="horrorSound" autoplay loop>
+  <source src="https://www.fesliyanstudios.com/play-mp3/4381" type="audio/mp3">
+</audio>
+
+<script>
+  // Matrix hacker background
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#0F0"; 
+    ctx.font = fontSize + "px arial";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(draw, 35);
+
+  // Start ransomware prank
+  function startRansom() {
+    // Flash efek
+    const flash = document.getElementById('flash');
+    flash.style.opacity = 1;
+    setTimeout(() => { flash.style.opacity = 0; }, 300);
+
+    // Countdown
+    let timeLeft = 60;
+    const timer = document.getElementById('timer');
+    const countdown = setInterval(() => {
+      timeLeft--;
+      timer.textContent = `Waktu tersisa: ${timeLeft} detik`;
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert("SEMUA DATA ANDA TELAH DIHAPUS! 💀");
+      }
+    }, 1000);
+
+    // Popup spam bikin panik
+    setInterval(() => {
+      alert("⚠️ DATA ANDA DALAM BAHAYA ⚠️");
+    }, 5000);
+  }
+
+  // Anti-exit prank
+  window.onbeforeunload = function() {
+    return "Apakah Anda yakin ingin keluar? Semua data akan dihapus!";
+  };
+</script>
+
+</body>
+</html>
